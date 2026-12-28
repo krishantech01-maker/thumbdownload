@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krishantech01-maker.github.io/thumbdownload/sitemap.xml

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>YouTube Thumbnail Downloader — HD Thumbnail Free Download | ThumbDownload</title>
+    <meta name="description" content="Kisi bhi YouTube video ka thumbnail HD (1280×720) mein free download karo. Video link paste karo, size chuno aur JPG download karo — koi signup nahi, browser mein hi chalta hai." />
+    <link rel="canonical" href="https://krishantech01-maker.github.io/thumbdownload/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="YouTube Thumbnail Downloader — HD Thumbnail Free Download" />
+    <meta property="og:description" content="YouTube video link paste karo aur thumbnail HD size mein free download karo. Koi signup nahi." />
+    <meta property="og:url" content="https://krishantech01-maker.github.io/thumbdownload/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f6f6f7; --card:#ffffff; --card2:#f6f9fa; --ink:#141414; --muted:#5f6368;
+        --line:#e3e3e6; --primary:#e62117; --primary-ink:#ffffff; --primary-soft:#fdecea;
+        --accent:#e62117; --accent-soft:#fdf0da; --ok:#177245; --ok-soft:#e2f4e8;
+        --warn:#9a5b00; --warn-soft:#fdf0da; --bad:#b3261e; --bad-soft:#fbe7e5;
+        --stage:#ececee; --shadow:0 10px 30px rgba(0,0,0,.10);
+        --radius:16px; --navy:#141414; --teal:#e62117; --amber:#e62117;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f0f0f; --card:#1c1c1e; --card2:#161618; --ink:#f5f5f5; --muted:#a7a7ad;
+          --line:#333338; --primary:#ff4e45; --primary-ink:#ffffff; --primary-soft:#3a1714;
+          --accent:#f2a93b; --accent-soft:#3a2c12; --ok:#4cc38a; --ok-soft:#123527;
+          --warn:#f2b04a; --warn-soft:#3a2c12; --bad:#ff8a80; --bad-soft:#3d1a17;
+          --stage:#26262a; --shadow:0 10px 30px rgba(0,0,0,.35);
+          --navy:#000000; --teal:#ff4e45;
+        }
+      }
+      *{box-sizing:border-box}
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+        line-height:1.55; -webkit-font-smoothing:antialiased;
+      }
+      .topbar{
+        position:sticky;top:0;z-index:60;
+        background:color-mix(in srgb,var(--card) 90%,transparent);
+        -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--line);
+      }
+      .topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px 9px}
+      .brand-row{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+      .brand-mark{
+        width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;
+        background:linear-gradient(135deg,#ff4e45,#c81e12);box-shadow:0 6px 16px rgba(230,33,23,.35);
+      }
+      .brand-mark svg{width:22px;height:22px;stroke:#fff}
+      .brand-name{font-weight:800;font-size:1.12rem;letter-spacing:-.01em;line-height:1.15}
+      .brand-name small{display:block;color:var(--muted);font-weight:700;font-size:.74rem}
+      .top-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+      .top-links a{color:var(--muted);text-decoration:none;font-weight:800;font-size:.88rem;padding:9px 11px;border-radius:10px}
+      .top-links a:hover{color:var(--primary);background:var(--primary-soft)}
+      @media(max-width:700px){.top-links a{display:none}.top-links a.keep{display:block}}
+      .wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+      .hero{padding:28px 0 18px}
+      .hero h1{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+      .hero h1 .hl{color:var(--primary)}
+      .lead{color:var(--muted);font-size:1.05rem;max-width:640px;margin:0 0 16px;font-weight:600}
+      .trust{display:flex;flex-wrap:wrap;gap:8px}
+      .trust span{
+        display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
+        border-radius:999px;padding:7px 13px;font-weight:800;font-size:.84rem;
+      }
+      .trust svg{width:15px;height:15px;stroke:var(--primary)}
+      .panel{
+        background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:22px;margin-top:8px;
+      }
+      .panel h2{margin:0 0 6px;font-size:1.25rem}
+      .panel .sub{color:var(--muted);font-weight:600;margin:0 0 16px}
+      .input-row{display:flex;gap:10px;flex-wrap:wrap}
+      .input-row input{
+        flex:1 1 280px;min-height:52px;border:1.5px solid var(--line);border-radius:12px;
+        padding:12px 15px;font:inherit;font-weight:700;background:var(--card2);color:var(--ink);
+      }
+      .input-row input:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:transparent}
+      .btn{
+        border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;
+        padding:10px 16px;font:inherit;font-weight:800;min-height:44px;cursor:pointer;
+        display:inline-flex;align-items:center;gap:7px;justify-content:center;text-decoration:none;
+      }
+      .btn svg{width:17px;height:17px;stroke:currentColor;flex:none}
+      .btn-primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);min-height:52px;padding:12px 22px;font-size:1rem}
+      .btn-primary:hover{filter:brightness(1.07)}
+      .btn:disabled{opacity:.45;cursor:not-allowed}
+      .hint{color:var(--muted);font-size:.86rem;font-weight:600;margin:10px 0 0}
+      .error{
+        display:none;margin-top:14px;background:var(--bad-soft);color:var(--bad);
+        border-radius:12px;padding:12px 15px;font-weight:800;
+      }
+      .error.show{display:block}
+      .results{display:none;margin-top:22px}
+      .results.show{display:block}
+      .results h3{margin:0 0 4px;font-size:1.1rem}
+      .results .vid-id{color:var(--muted);font-weight:700;font-size:.88rem;margin:0 0 16px;word-break:break-all}
+      .thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+      .thumb-card{
+        border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card2);
+        display:flex;flex-direction:column;
+      }
+      .thumb-card .img-box{background:var(--stage);aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+      .thumb-card img{width:100%;height:100%;object-fit:cover;display:block}
+      .thumb-card .meta{padding:13px 15px 15px;display:flex;flex-direction:column;gap:3px;flex:1}
+      .thumb-card .size-name{font-weight:800}
+      .thumb-card .size-px{color:var(--muted);font-weight:700;font-size:.86rem}
+      .badge{
+        align-self:flex-start;background:var(--accent-soft);color:var(--warn);
+        font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 9px;margin-bottom:4px;
+      }
+      .thumb-card .btn{margin-top:auto;width:100%}
+      .thumb-card.unavailable{opacity:.55}
+      .thumb-card.unavailable .img-box{aspect-ratio:16/9;color:var(--muted);font-weight:800;font-size:.9rem;padding:16px;text-align:center}
+      .guide{margin-top:34px}
+      .guide h2{font-size:1.4rem;margin:0 0 6px}
+      .guide .sub{color:var(--muted);font-weight:600;margin:0 0 18px}
+      .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+      .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+      .step .num{
+        width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;
+        background:var(--primary-soft);color:var(--primary);margin-bottom:10px;
+      }
+      .step h3{margin:0 0 5px;font-size:1rem}
+      .step p{margin:0;color:var(--muted);font-weight:600;font-size:.93rem}
+      .note{
+        margin-top:16px;background:var(--warn-soft);border-radius:14px;padding:16px 18px;font-weight:700;
+      }
+      .note strong{color:var(--warn)}
+
+      .faq{margin-top:34px}.faq h2{font-size:1.4rem;margin:0 0 14px}
+      .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+      .faq summary{font-weight:800;cursor:pointer}
+      .faq p{color:var(--muted);font-weight:600;margin:10px 0 0}
+      footer{margin-top:40px;color:var(--muted);font-weight:600;font-size:.9rem;border-top:1px solid var(--line);padding-top:18px}
+      footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-weight:800}
+      footer a{color:var(--muted);text-decoration:none}
+      footer a:hover{color:var(--primary)}
+      @media(max-width:560px){
+        .panel{padding:18px 15px}
+        .btn-primary{width:100%}
+        .thumb-grid{grid-template-columns:1fr}
+      }
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"YouTube thumbnail download kaise karun?","acceptedAnswer":{"@type":"Answer","text":"Video ka link copy karke box mein paste karo, Thumbnail Dikhao dabao, phir size chun kar Download dabao. Koi app ya signup nahi chahiye."}},
+      {"@type":"Question","name":"Kya ye bilkul free hai?","acceptedAnswer":{"@type":"Answer","text":"Haan, ThumbDownload bilkul free hai. Koi account ya payment nahi chahiye."}},
+      {"@type":"Question","name":"HD thumbnail ka size kya hota hai?","acceptedAnswer":{"@type":"Answer","text":"Sabse bada HD size 1280x720 px hota hai. Kuch purane videos par HD thumbnail available nahi hota."}},
+      {"@type":"Question","name":"Kya Shorts ka thumbnail bhi download hoga?","acceptedAnswer":{"@type":"Answer","text":"Haan, YouTube Shorts aur Live video ke link bhi chalenge."}},
+      {"@type":"Question","name":"Kya main download kiya thumbnail apne video par laga sakta hoon?","acceptedAnswer":{"@type":"Answer","text":"Nahi, thumbnail creator ki property hai. Sirf personal ya reference use ke liye rakho."}}
+    ]}
+    </script>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-in">
+        <div class="brand-row">
+          <a class="brand-row" href="index.html" aria-label="ThumbDownload home">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="#fff" stroke="none"/></svg></span>
+            <span class="brand-name">ThumbDownload<small>YouTube Thumbnail Downloader</small></span>
+          </a>
+          <nav class="top-links" aria-label="Site pages">
+            <a class="keep" href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>YouTube Thumbnail <span class="hl">Downloader</span></h1>
+        <p class="lead">Kisi bhi YouTube video ka thumbnail HD quality mein download karo — reference, study ya apne video ke idea ke liye. Link paste karo, size chuno, bas download.</p>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> 1 minute mein ready</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 19h16"/></svg> HD 1280×720 tak</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg> Koi signup nahi</span>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="YouTube thumbnail downloader tool">
+        <h2>Video ka link paste karo</h2>
+        <p class="sub">YouTube app ya website se video ka link copy karke yahan daalo.</p>
+        <form class="input-row" id="thumb-form">
+          <input id="video-input" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://www.youtube.com/watch?v=… ya youtu.be/…" aria-label="YouTube video link" />
+          <button class="btn btn-primary" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+            Thumbnail Dikhao
+          </button>
+        </form>
+        <p class="hint">Normal video, Shorts, Live aur youtu.be — sab type ke link chalenge. Sirf video ID bhi daal sakte ho.</p>
+        <div class="error" id="error-box" role="alert"></div>
+
+        <div class="results" id="results">
+          <h3>Thumbnail ready hai — size chuno</h3>
+          <p class="vid-id" id="vid-id-line"></p>
+          <div class="thumb-grid" id="thumb-grid"></div>
+        </div>
+      </section>
+
+      <section class="guide">
+        <h2>Thumbnail download kaise karein?</h2>
+        <p class="sub">Sirf 3 step — phone se bhi ho jayega, koi app install nahi karna.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Video link copy karo</h3>
+            <p>YouTube par video kholo, <strong>Share</strong> button dabao aur <strong>Copy link</strong> kar lo. Shorts ka link bhi chalega.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Yahan paste karo</h3>
+            <p>Upar wale box mein link paste karke <strong>“Thumbnail Dikhao”</strong> dabao. Saare sizes ek saath dikh jayenge.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Size chun kar download karo</h3>
+            <p>Sabse saaf quality ke liye <strong>HD (1280×720)</strong> wala download karo. JPG seedha gallery/downloads mein save ho jayegi.</p>
+          </div>
+        </div>
+        <div class="note">
+          <strong>Copyright note:</strong> Thumbnail video banane wale creator ki property hota hai. Ise sirf personal ya reference use ke liye download karo — kisi aur ke thumbnail ko apne video par lagana ya bechna sahi nahi hai, isse copyright strike aa sakta hai. Apne video ke liye hamesha apna original thumbnail banao.
+        </div>
+        <p class="hint" style="margin-top:14px">Note: Kuch purane ya chhote videos par HD (1280×720) thumbnail hota hi nahi — aise mein wo size “available nahi” dikhega, baaki sizes download ho jayenge.</p>
+      </section>
+
+      <section class="faq">
+        <h2>Aksar puche jaane wale sawaal (FAQ)</h2>
+        <details><summary>YouTube thumbnail download kaise karun?</summary><p>Video ka link copy karke upar wale box mein paste karo, "Thumbnail Dikhao" dabao, phir jo size chahiye us par Download dabao. JPG seedha save ho jayegi — koi app ya signup nahi chahiye.</p></details>
+        <details><summary>Kya ye bilkul free hai?</summary><p>Haan, ThumbDownload bilkul free hai. Koi account, signup ya payment nahi chahiye, aur kitni bhi baar use kar sakte ho.</p></details>
+        <details><summary>HD thumbnail ka size kya hota hai?</summary><p>Sabse bada HD size 1280×720 px hota hai. Kuch purane ya chhote videos par HD thumbnail hota hi nahi — aise mein wo size "available nahi" dikhega, baaki sizes (640×480, 480×360) download ho jayenge.</p></details>
+        <details><summary>Kya Shorts ka thumbnail bhi download hoga?</summary><p>Haan, YouTube Shorts aur Live video ke link bhi chalenge. Shorts ka link paste karte hi thumbnail ke saare sizes dikh jayenge.</p></details>
+        <details><summary>Kya main download kiya thumbnail apne video par laga sakta hoon?</summary><p>Nahi. Thumbnail us creator ki property hai jisne video banaya hai. Ise sirf personal ya reference use ke liye rakho. Apne video ke liye hamesha apna original thumbnail banao, warna copyright strike aa sakta hai.</p></details>
+        <details><summary>Mera data safe hai kya?</summary><p>Haan. Ye tool poori tarah tumhare browser mein chalta hai — jo link tum paste karte ho wo hamare kisi server par save nahi hota.</p></details>
+      </section>
+      <footer>
+        <p><strong>ThumbDownload</strong> — YouTube video ka thumbnail HD quality mein free download karo. Ye site YouTube/Google se affiliated nahi hai. Thumbnail sirf personal/reference use ke liye hai.</p>
+        <nav aria-label="Site pages">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <p style="margin-top:12px">Created by Krishan Kumar</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var SIZES = [
+          { key: "maxresdefault", name: "HD Quality", px: "1280 × 720", badge: "Sabse best", minWidth: 640 },
+          { key: "sddefault",     name: "SD Quality", px: "640 × 480",  badge: "",           minWidth: 320 },
+          { key: "hqdefault",     name: "High Quality", px: "480 × 360", badge: "",          minWidth: 240 },
+          { key: "mqdefault",     name: "Medium Quality", px: "320 × 180", badge: "",        minWidth: 160 },
+          { key: "default",       name: "Small Quality", px: "120 × 90",  badge: "",          minWidth: 0 }
+        ];
+
+        var form = document.getElementById("thumb-form");
+        var input = document.getElementById("video-input");
+        var errorBox = document.getElementById("error-box");
+        var results = document.getElementById("results");
+        var grid = document.getElementById("thumb-grid");
+        var vidLine = document.getElementById("vid-id-line");
+
+        function extractVideoId(raw) {
+          if (!raw) return null;
+          var text = raw.trim();
+          // Sirf video ID (11 characters)
+          if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
+          var patterns = [
+            /(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/|v\/)([A-Za-z0-9_-]{11})/,
+            /youtu\.be\/([A-Za-z0-9_-]{11})/,
+            /[?&]v=([A-Za-z0-9_-]{11})/
+          ];
+          for (var i = 0; i < patterns.length; i++) {
+            var m = text.match(patterns[i]);
+            if (m) return m[1];
+          }
+          return null;
+        }
+
+        function showError(msg) {
+          errorBox.textContent = msg;
+          errorBox.classList.add("show");
+          results.classList.remove("show");
+        }
+
+        function thumbUrl(id, key) {
+          return "https://i.ytimg.com/vi/" + id + "/" + key + ".jpg";
+        }
+
+        function downloadThumb(id, size, btn) {
+          var url = thumbUrl(id, size.key);
+          var filename = "youtube-thumbnail-" + id + "-" + size.key + ".jpg";
+          btn.disabled = true;
+          var oldText = btn.innerHTML;
+          btn.textContent = "Download ho raha hai…";
+          fetch(url)
+            .then(function (res) {
+              if (!res.ok) throw new Error("bad response");
+              return res.blob();
+            })
+            .then(function (blob) {
+              var a = document.createElement("a");
+              a.href = URL.createObjectURL(blob);
+              a.download = filename;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            })
+            .catch(function () {
+              // CORS ya network fail — naye tab mein khol do, wahan se save kar sakte hain
+              window.open(url, "_blank", "noopener");
+            })
+            .finally(function () {
+              btn.disabled = false;
+              btn.innerHTML = oldText;
+            });
+        }
+
+        function renderThumbs(id) {
+          grid.innerHTML = "";
+          vidLine.textContent = "Video ID: " + id;
+          results.classList.add("show");
+
+          SIZES.forEach(function (size) {
+            var card = document.createElement("div");
+            card.className = "thumb-card";
+
+            var imgBox = document.createElement("div");
+            imgBox.className = "img-box";
+            var img = document.createElement("img");
+            img.alt = "YouTube thumbnail " + size.px;
+            img.loading = "lazy";
+            img.src = thumbUrl(id, size.key);
+            imgBox.appendChild(img);
+
+            var meta = document.createElement("div");
+            meta.className = "meta";
+            if (size.badge) {
+              var badge = document.createElement("span");
+              badge.className = "badge";
+              badge.textContent = size.badge;
+              meta.appendChild(badge);
+            }
+            var name = document.createElement("span");
+            name.className = "size-name";
+            name.textContent = size.name;
+            var px = document.createElement("span");
+            px.className = "size-px";
+            px.textContent = size.px + " px · JPG";
+            var btn = document.createElement("button");
+            btn.className = "btn btn-primary";
+            btn.type = "button";
+            btn.style.minHeight = "46px";
+            btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 19h16"/></svg> Download';
+            btn.addEventListener("click", function () { downloadThumb(id, size, btn); });
+
+            meta.appendChild(name);
+            meta.appendChild(px);
+            meta.appendChild(btn);
+            card.appendChild(imgBox);
+            card.appendChild(meta);
+            grid.appendChild(card);
+
+            function markUnavailable() {
+              card.classList.add("unavailable");
+              imgBox.innerHTML = "Ye size is video par<br>available nahi hai";
+              btn.disabled = true;
+              btn.textContent = "Available nahi";
+            }
+            img.addEventListener("error", markUnavailable);
+            img.addEventListener("load", function () {
+              // HD/SD na ho to YouTube 120×90 ka placeholder bhejta hai — use unavailable maano
+              if (size.minWidth && img.naturalWidth < size.minWidth) markUnavailable();
+            });
+          });
+
+          results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          errorBox.classList.remove("show");
+          var id = extractVideoId(input.value);
+          if (!id) {
+            showError("Ye link sahi nahi lag raha. YouTube video ka poora link paste karo — jaise youtube.com/watch?v=… ya youtu.be/… (Shorts ka link bhi chalega).");
+            return;
+          }
+          renderThumbs(id);
+        });
+
+        // Link paste karte hi apne aap thumbnail dikha do
+        input.addEventListener("paste", function () {
+          setTimeout(function () {
+            if (extractVideoId(input.value)) form.requestSubmit();
+          }, 50);
+        });
+      })();
+    </script>
+  </body>
+</html>
